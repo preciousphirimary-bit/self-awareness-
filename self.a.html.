@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Emotional Intelligence Treasure Hunt</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f0f8ff;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 { color: #004d66; }
+    .stage {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      border: 3px solid #0077cc;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+    }
+    .active { display: block; }
+    .stage img {
+      width: 200px;
+      margin: 15px 0;
+      border-radius: 10px;
+    }
+    input[type="text"] {
+      padding: 10px;
+      margin-top: 10px;
+      width: 70%;
+      border: 2px solid #0077cc;
+      border-radius: 8px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      background: #0077cc;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover { background: #005580; }
+    .reward {
+      font-size: 1.2em;
+      color: #006600;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>💎 Emotional Intelligence Treasure Hunt 💎</h1>
+  <p>Click through each stage, reflect, and unlock rewards as you build your EI journey.</p>
+
+  <!-- Stage 1 -->
+  <div id="stage1" class="stage active">
+    <h2>Stage 1: Self-Awareness</h2>
+    <img src="https://img.icons8.com/color/200/brain.png" alt="Self Awareness">
+    <p>Reflection: Write one word that describes how you usually feel during a stressful shift.</p>
+    <input type="text" id="answer1" placeholder="Type your word here...">
+    <br>
+    <button onclick="nextStage(1)">Unlock Stage 2</button>
+    <p id="reward1" class="reward"></p>
+  </div>
+
+  <!-- Stage 2 -->
+  <div id="stage2" class="stage">
+    <h2>Stage 2: Empathy</h2>
+    <img src="https://img.icons8.com/color/200/handshake.png" alt="Empathy">
+    <p>Reflection: Write one way you can show empathy to a patient tomorrow.</p>
+    <input type="text" id="answer2" placeholder="Type your response here...">
+    <br>
+    <button onclick="nextStage(2)">Unlock Stage 3</button>
+    <p id="reward2" class="reward"></p>
+  </div>
+
+  <!-- Stage 3 -->
+  <div id="stage3" class="stage">
+    <h2>Stage 3: Self-Regulation</h2>
+    <img src="https://img.icons8.com/color/200/lotus.png" alt="Self Regulation">
+    <p>Reflection: What technique could you use to stay calm in a high-pressure moment?</p>
+    <input type="text" id="answer3" placeholder="Type your strategy here...">
+    <br>
+    <button onclick="nextStage(3)">Unlock Final Stage</button>
+    <p id="reward3" class="reward"></p>
+  </div>
+
+  <!-- Final Stage -->
+  <div id="stage4" class="stage">
+    <h2>🏆 Final Stage: EI Mastery 🏆</h2>
+    <img src="https://img.icons8.com/color/200/medal.png" alt="Mastery">
+    <p>Congratulations! You’ve completed the Emotional Intelligence Treasure Hunt.</p>
+    <p>Your Reward: 🌟 You’ve earned the “Mindful Nurse” badge! 🌟</p>
+  </div>
+
+  <script>
+    function nextStage(stage) {
+      let input = document.getElementById("answer" + stage).value.trim();
+      if (input === "") {
+        alert("Please enter your reflection before moving on!");
+        return;
+      }
+
+      // Rewards for each stage
+      document.getElementById("reward" + stage).innerHTML =
+        "✅ Great job! You unlocked this stage by reflecting: " + input;
+
+      // Hide current stage, show next
+      document.getElementById("stage" + stage).classList.remove("active");
+      document.getElementById("stage" + (stage + 1)).classList.add("active");
+    }
+  </script>
+
+</body>
+</html>
